@@ -1,1 +1,81 @@
-<p>departments works!</p>
+<section class="py-16 lg:py-24 bg-primary-50">
+  <div class="container text-center">
+    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-5">
+      {{ 'departments.header.title' | translate }}
+    </h1>
+    <div class="flex items-center justify-center gap-3 text-muted">
+      <a routerLink="/" class="hover:text-primary-600 transition-colors duration-300">
+        {{ 'nav.home' | translate }}
+      </a>
+      <i class="fa-solid fa-angle-right text-xs rtl:rotate-180"></i>
+      <span class="text-primary-600 font-medium">{{ 'nav.departments' | translate }}</span>
+    </div>
+  </div>
+</section>
+
+<section class="py-16 lg:py-24 bg-white min-h-[60vh]">
+  <div class="container">
+    <div class="text-center mb-10">
+      <span class="block text-primary-600 font-semibold text-lg mb-3">
+        {{ 'departments.badge' | translate }}
+      </span>
+      <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
+        {{ 'departments.title' | translate }}
+      </h2>
+      <p class="text-muted text-lg leading-relaxed max-w-2xl mx-auto">
+        {{ 'departments.description' | translate }}
+      </p>
+    </div>
+    <div class="relative max-w-xl mx-auto mb-12">
+      <i class="fa-solid fa-magnifying-glass absolute start-5 top-1/2
+        -translate-y-1/2 text-muted"></i>
+      <input type="search" [value]="search()" (input)="search.set($event.target.value)"
+        [placeholder]="'departments.search' | translate"
+        class="w-full bg-background border border-border rounded-xl py-4 ps-12 pe-5
+        outline-none focus:border-primary-600 focus:ring-2 focus:ring-primary-600/10
+        transition-all duration-300">
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      @for (department of filteredDepartments(); track department.id) {
+        <div class="group flex flex-col items-center text-center bg-background
+          border border-border rounded-2xl p-8 hover:border-primary-600
+          hover:shadow-lg hover:-translate-y-1 transition-all duration-500">
+          <div class="size-20 flex items-center justify-center bg-primary-50
+            text-primary-600 rounded-2xl mb-6 group-hover:bg-primary-600
+            group-hover:text-white transition-all duration-500">
+            <i class="fa-solid text-4xl" [class]="department.icon"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-4">
+            {{ 'departments.items.' + department.name + '.title' | translate }}
+          </h3>
+          <p class="text-muted leading-relaxed mb-6 grow">
+            {{ 'departments.items.' + department.name + '.description' | translate }}
+          </p>
+          <a [routerLink]="['/departments', department.id]"
+            class="inline-flex items-center justify-center gap-3 border border-primary-600
+            text-primary-600 px-6 py-3 rounded-lg font-medium hover:bg-primary-600
+            hover:text-white transition-all duration-300">
+            {{ 'departments.details' | translate }}
+            <i class="fa-solid fa-arrow-right rtl:rotate-180"></i>
+          </a>
+        </div>
+      } @empty {
+        <div class="col-span-full flex flex-col items-center justify-center py-16 text-center">
+          <div class="size-20 flex items-center justify-center bg-primary-50
+            text-primary-600 rounded-full mb-5">
+            <i class="fa-solid fa-magnifying-glass text-3xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-3">
+            {{ 'departments.empty.title' | translate }}
+          </h3>
+          <p class="text-muted mb-5">{{ 'departments.empty.description' | translate }}</p>
+          <button type="button" (click)="search.set('')"
+            class="bg-primary-600 text-white px-6 py-3 rounded-lg cr
+            hover:bg-primary-700 transition-colors duration-300">
+            {{ 'departments.empty.button' | translate }}
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+</section>
