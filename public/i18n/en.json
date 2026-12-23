@@ -80,6 +80,43 @@
           "description": "Comprehensive dental care for a healthy smile."
         }
       }
+    },
+    "whyChooseUs": {
+      "badge": "Why Choose Us",
+      "title": "Your Health Deserves the Best Care",
+      "description": "We focus on delivering reliable healthcare through medical expertise, modern technology, and personalized attention.",
+      "items": {
+        "team": {
+          "title": "Expert Medical Team",
+          "description": "Dedicated doctors and healthcare professionals."
+        },
+        "equipment": {
+          "title": "Modern Equipment",
+          "description": "Advanced medical and diagnostic technology."
+        },
+        "safety": {
+          "title": "Patient Safety",
+          "description": "Your safety and comfort come first."
+        },
+        "support": {
+          "title": "Dedicated Support",
+          "description": "Supporting you throughout your healthcare journey."
+        }
+      }
+    },
+    "doctors": {
+      "badge": "Our Medical Team",
+      "title": "Meet Our Doctors",
+      "description": "Meet our dedicated medical professionals committed to providing personalized healthcare.",
+      "button": "View All Doctors",
+      "names": {
+        "doctor1": "Dr. Ahmed Hassan",
+        "doctor2": "Dr. Mohamed Ali",
+        "doctor3": "Dr. Omar Ibrahim",
+        "doctor4": "Dr. Sara Mahmoud",
+        "doctor5": "Dr. Mariam Khaled",
+        "doctor6": "Dr. Mostafa Adel"
+      }
     }
   }
 }
