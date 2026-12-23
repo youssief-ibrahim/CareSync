@@ -213,5 +213,67 @@
     "ophthalmology": "Ophthalmology",
     "dentistry": "Dentistry"
   }
+},
+"about": {
+  "header": {
+    "title": "About Us"
+  },
+  "intro": {
+    "badge": "About CareSync",
+    "title": "Connecting People with Better Healthcare",
+    "description": "CareSync is a healthcare management platform designed to simplify the connection between patients, doctors, and healthcare professionals.",
+    "details": "Our platform brings medical departments, appointment management, and healthcare services together in one organized digital experience, with a focus on accessibility, quality, and patient care.",
+    "button": "Explore Our Departments"
+  },
+  "goals": {
+    "badge": "Our Purpose",
+    "title": "Our Mission & Vision",
+    "items": {
+      "mission": {
+        "title": "Our Mission",
+        "description": "To simplify access to healthcare through reliable digital solutions that support patients and medical professionals."
+      },
+      "vision": {
+        "title": "Our Vision",
+        "description": "To build a connected healthcare experience where technology contributes to more accessible, efficient, and patient-centered care."
+      }
+    }
+  },
+  "values": {
+    "badge": "Our Core Values",
+    "title": "What Drives Us Forward",
+    "description": "The principles that guide our approach to healthcare and technology.",
+    "items": {
+      "care": {
+        "title": "Patient-Centered Care",
+        "description": "Putting patients and their needs at the center of every decision."
+      },
+      "excellence": {
+        "title": "Excellence",
+        "description": "Striving for quality and continuous improvement in healthcare services."
+      },
+      "integrity": {
+        "title": "Integrity",
+        "description": "Building trust through honesty, transparency, and responsibility."
+      },
+      "innovation": {
+        "title": "Innovation",
+        "description": "Using technology to simplify and improve the healthcare experience."
+      },
+      "teamwork": {
+        "title": "Teamwork",
+        "description": "Supporting collaboration between healthcare professionals."
+      },
+      "safety": {
+        "title": "Patient Safety",
+        "description": "Prioritizing patient safety, privacy, and responsible data management."
+      }
+    }
+  },
+  "cta": {
+    "title": "Your Journey to Better Healthcare Starts Here",
+    "description": "Explore our medical departments and connect with healthcare professionals.",
+    "doctors": "Meet Our Doctors"
+  }
 }
 }

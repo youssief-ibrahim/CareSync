@@ -1,8 +1,8 @@
-import { AfterViewInit, Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, signal, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, CUSTOM_ELEMENTS_SCHEMA, effect, ElementRef, inject, signal, ViewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { SwiperContainer } from 'swiper/element';
-
+import { Language } from '../../../../core/services/language/language';
 @Component({
   selector: 'app-home',
   imports: [RouterLink,TranslatePipe],
@@ -11,6 +11,34 @@ import { SwiperContainer } from 'swiper/element';
   styleUrl: './home.css',
 })
 export class Home implements AfterViewInit {
+
+  private readonly language = inject(Language);
+
+constructor() {
+  effect(() => {
+    const direction = this.language.currentLanguage() === 'ar' ? 'rtl' : 'ltr';
+
+    const doctorSwiper = this.doctorSwiper?.nativeElement.swiper;
+    const testimonialSwiper = this.testimonialSwiper?.nativeElement.swiper;
+
+    if (doctorSwiper) {
+      doctorSwiper.autoplay.stop();
+      doctorSwiper.changeLanguageDirection(direction);
+      doctorSwiper.update();
+      doctorSwiper.autoplay.start();
+      doctorSwiper.autoplay.resume();
+    }
+
+    if (testimonialSwiper) {
+      testimonialSwiper.autoplay.stop();
+      testimonialSwiper.changeLanguageDirection(direction);
+      testimonialSwiper.update();
+      testimonialSwiper.autoplay.start();
+      testimonialSwiper.autoplay.resume();
+    }
+  });
+}
+
   quickActions = [
   { title: 'book', icon: 'fa-calendar-check', path: '/doctors' },
   { title: 'doctors', icon: 'fa-user-doctor', path: '/doctors' },
@@ -157,6 +185,7 @@ initializeTestimonials(): void {
 
   Object.assign(swiper, {
     effect: 'cards',
+    
     grabCursor: true,
     loop: true,
     speed: 800,
