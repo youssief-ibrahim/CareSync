@@ -1,1 +1,91 @@
-<p>navbar works!</p>
+<nav class="bg-white border-b border-border shadow-sm">
+  <div class="container">
+    <div class="flex items-center justify-between gap-4 py-4">
+      <a routerLink="/" class="flex items-center gap-2">
+        <i class="fa-solid fa-heart-pulse text-3xl text-primary-600"></i>
+        <span class="text-2xl font-bold text-secondary">Care<span class="text-primary-600">Sync</span></span>
+      </a>
+
+      <ul class="hidden xl:flex items-center gap-5">
+        @for (link of links; track link.path) {
+          <li>
+            <a [routerLink]="link.path" routerLinkActive="text-primary-600"
+              [routerLinkActiveOptions]="{ exact: link.path === '/' }"
+              class="font-medium hover:text-primary-600 transition-colors">
+              {{ link.name | translate }}
+            </a>
+          </li>
+        }
+      </ul>
+
+      <div class="flex items-center gap-3">
+        <div class="relative">
+          <button type="button" (click)="toggleLanguage()" aria-label="Language"
+            [attr.aria-expanded]="isLanguageOpen()"
+            class="size-10 rounded-full border border-border flex items-center justify-center text-secondary hover:bg-primary-50 hover:text-primary-600 cr transition-colors">
+            <i class="fa-solid fa-globe text-lg"></i>
+          </button>
+
+          @if (isLanguageOpen()) {
+            <div class="absolute end-0 top-full mt-2 w-36 bg-white border border-border rounded-lg shadow-lg p-1 z-50">
+              <button type="button" (click)="changeLanguage('en')"
+                class="flex items-center justify-between w-full px-3 py-2 rounded-md hover:bg-primary-50 cr">
+                English
+                @if (languageService.currentLanguage() === 'en') {
+                  <i class="fa-solid fa-check text-primary-600"></i>
+                }
+              </button>
+              <button type="button" (click)="changeLanguage('ar')"
+                class="flex items-center justify-between w-full px-3 py-2 rounded-md hover:bg-primary-50 cr">
+                العربية
+                @if (languageService.currentLanguage() === 'ar') {
+                  <i class="fa-solid fa-check text-primary-600"></i>
+                }
+              </button>
+            </div>
+          }
+        </div>
+
+        <div class="hidden xl:flex items-center gap-2">
+          <a routerLink="/auth/login" class="px-4 py-2.5 border border-primary-600 text-primary-600 rounded-lg font-medium hover:bg-primary-50 transition-colors">
+            <i class="fa-regular fa-user me-1"></i>
+            {{ 'nav.login' | translate }}
+          </a>
+          <a routerLink="/doctors" class="px-4 py-2.5 bg-primary-600 text-white rounded-lg font-medium hover:bg-primary-700 transition-colors">
+            <i class="fa-regular fa-calendar-check me-1"></i>
+            {{ 'nav.book' | translate }}
+          </a>
+        </div>
+
+        <button type="button" (click)="toggleMenu()" [attr.aria-expanded]="isMenuOpen()"
+          [attr.aria-label]="'nav.menu' | translate" class="xl:hidden text-2xl text-secondary cr">
+          <i class="fa-solid" [class.fa-bars]="!isMenuOpen()" [class.fa-xmark]="isMenuOpen()"></i>
+        </button>
+      </div>
+    </div>
+
+    @if (isMenuOpen()) {
+      <div class="xl:hidden border-t border-border py-4">
+        <ul class="flex flex-col gap-1">
+          @for (link of links; track link.path) {
+            <li>
+              <a [routerLink]="link.path" (click)="closeMenu()" routerLinkActive="bg-primary-50 text-primary-600"
+                [routerLinkActiveOptions]="{ exact: link.path === '/' }"
+                class="block px-3 py-2 rounded-lg font-medium hover:bg-primary-50">
+                {{ link.name | translate }}
+              </a>
+            </li>
+          }
+        </ul>
+        <div class="flex flex-col sm:flex-row gap-2 mt-4">
+          <a routerLink="/auth/login" (click)="closeMenu()" class="flex-1 text-center border border-primary-600 text-primary-600 rounded-lg py-2.5">
+            {{ 'nav.login' | translate }}
+          </a>
+          <a routerLink="/doctors" (click)="closeMenu()" class="flex-1 text-center bg-primary-600 text-white rounded-lg py-2.5">
+            {{ 'nav.book' | translate }}
+          </a>
+        </div>
+      </div>
+    }
+  </div>
+</nav>

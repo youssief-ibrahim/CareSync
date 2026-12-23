@@ -12,7 +12,7 @@
 
 /* CareSync Theme */
 @theme {
-  --font-sans: "Inter", sans-serif;
+  --font-sans: "IBM Plex Sans Arabic", sans-serif;
 
   /* Primary Colors */
   --color-primary-50: #eff6ff;
