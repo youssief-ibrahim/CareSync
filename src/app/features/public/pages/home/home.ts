@@ -16,4 +16,13 @@ export class Home {
   { title: 'contact', icon: 'fa-headset', path: '/contact' }
 ];
  aboutFeatures = ['doctors','technology','care','services'];
+
+ departments = [
+  { name: 'cardiology', icon: 'fa-heart-pulse' },
+  { name: 'neurology', icon: 'fa-brain' },
+  { name: 'orthopedics', icon: 'fa-bone' },
+  { name: 'pediatrics', icon: 'fa-baby' },
+  { name: 'ophthalmology', icon: 'fa-eye' },
+  { name: 'dentistry', icon: 'fa-tooth' }
+];
 }

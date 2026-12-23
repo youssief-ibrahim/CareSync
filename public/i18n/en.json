@@ -48,6 +48,38 @@
         "services": "Comprehensive Services"
       },
       "button": "Learn More"
+    },
+    "departments": {
+      "badge": "Medical Specialties",
+      "title": "Our Departments",
+      "description": "Explore our specialized medical departments and find the right care for your needs.",
+      "button": "View All Departments",
+      "items": {
+        "cardiology": {
+          "title": "Cardiology",
+          "description": "Specialized care for your heart and cardiovascular health."
+        },
+        "neurology": {
+          "title": "Neurology",
+          "description": "Diagnosis and treatment of neurological conditions."
+        },
+        "orthopedics": {
+          "title": "Orthopedics",
+          "description": "Comprehensive care for bones, joints, and muscles."
+        },
+        "pediatrics": {
+          "title": "Pediatrics",
+          "description": "Dedicated healthcare for infants, children, and adolescents."
+        },
+        "ophthalmology": {
+          "title": "Ophthalmology",
+          "description": "Specialized eye care and vision treatment."
+        },
+        "dentistry": {
+          "title": "Dentistry",
+          "description": "Comprehensive dental care for a healthy smile."
+        }
+      }
     }
   }
 }

@@ -82,3 +82,45 @@
     </div>
   </div>
 </section>
+
+<section class="py-16 lg:py-24 bg-white">
+  <div class="container">
+    <div class="text-center mb-10">
+      <span class="block text-primary-600 font-semibold text-lg mb-2">
+        {{ 'home.departments.badge' | translate }}
+      </span>
+      <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
+        {{ 'home.departments.title' | translate }}
+      </h2>
+      <p class="text-muted text-lg max-w-2xl mx-auto">
+        {{ 'home.departments.description' | translate }}
+      </p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      @for (department of departments; track department.name) {
+        <a routerLink="/departments" class="group flex flex-col items-center text-center p-8
+          border border-border rounded-2xl hover:border-primary-600 hover:shadow-lg
+          hover:-translate-y-2 transition-all duration-500">
+
+          <div class="size-16 flex items-center justify-center bg-primary-50 text-primary-600 rounded-xl mb-5
+            group-hover:bg-primary-600 group-hover:text-white group-hover:scale-110 transition-all duration-500">
+            <i class="fa-solid text-3xl" [class]="department.icon"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3 group-hover:text-primary-600 transition-colors duration-500">
+            {{ 'home.departments.items.' + department.name + '.title' | translate }}
+          </h3>
+          <p class="text-muted leading-relaxed">
+            {{ 'home.departments.items.' + department.name + '.description' | translate }}
+          </p>
+        </a>
+      }
+    </div>
+    <div class="text-center mt-10">
+      <a routerLink="/departments" class="inline-flex items-center gap-2 bg-primary-600 text-white
+        px-6 py-3 rounded-lg font-medium hover:bg-primary-700 transition-colors duration-500">
+        {{ 'home.departments.button' | translate }}
+        <i class="fa-solid fa-arrow-right rtl:rotate-180"></i>
+      </a>
+    </div>
+  </div>
+</section>
