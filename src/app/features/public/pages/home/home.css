@@ -1,3 +1,15 @@
 swiper-container::part(wrapper) {
   transition-timing-function: linear;
 }
+
+.testimonials-swiper {
+  padding-block: 30px;
+}
+
+.testimonials-swiper::part(container) {
+  overflow: visible;
+}
+
+.testimonial-slide {
+  height: auto;
+}

@@ -155,6 +155,63 @@
           "description": "Medication services and professional pharmaceutical care."
         }
       }
+    },
+    "testimonials": {
+      "badge": "Patient Testimonials",
+      "title": "What Our Patients Say",
+      "description": "Discover experiences shared by our patients.",
+      "patient": "Sample Patient",
+      "items": {
+        "patient1": {
+          "name": "Ahmed Hassan",
+          "review": "Excellent medical care and a professional team. The appointment booking process was very easy."
+        },
+        "patient2": {
+          "name": "Sara Mohamed",
+          "review": "The doctors were attentive and explained everything clearly. A very comfortable experience."
+        },
+        "patient3": {
+          "name": "Omar Ali",
+          "review": "Organized services, friendly staff, and a smooth experience from booking to consultation."
+        },
+        "patient4": {
+          "name": "Mariam Khaled",
+          "review": "I appreciated the attention to detail and the care provided throughout my visit."
+        },
+        "patient5": {
+          "name": "Mostafa Ibrahim",
+          "review": "A professional medical team and an easy appointment scheduling experience."
+        },
+        "patient6": {
+          "name": "Nour Mahmoud",
+          "review": "Helpful staff and a welcoming environment. Everything was well organized."
+        }
+      }
+    },
+    "cta": {
+      "badge": "Your Health Comes First",
+      "title": "the First Step Towards",
+      "subtitle": "Better Health.",
+      "description": "Book your appointment with our medical specialists and experience healthcare focused on your needs."
     }
+  },
+  "footer": {
+  "description": "CareSync is a healthcare management platform dedicated to connecting patients with medical professionals and simplifying access to healthcare services.",
+  "quicklinks": "Quick Links",
+  "departments": "Medical Departments",
+  "contact": "Contact Information",
+  "address": "Cairo, Egypt",
+  "hours": "Contact us for working hours",
+  "copyright": "All rights reserved.",
+  "madewith": "Made with",
+  "forhealthcare": "for better healthcare.",
+  "specialties": {
+    "cardiology": "Cardiology",
+    "neurology": "Neurology",
+    "orthopedics": "Orthopedics",
+    "pediatrics": "Pediatrics",
+    "ophthalmology": "Ophthalmology",
+    "dentistry": "Dentistry"
   }
+}
 }

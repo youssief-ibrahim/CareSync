@@ -86,6 +86,7 @@ medicalServices = [
 
   swiper.initialize();
   this.observeStatistics();
+  this.initializeTestimonials();
 }
 pauseSlider(): void {
   const swiper = this.doctorSwiper.nativeElement.swiper;
@@ -136,5 +137,43 @@ animateStatistics(): void {
   };
 
   requestAnimationFrame(update);
+}
+
+testimonials = [
+  { id: 1, name: 'patient1', rating: 5 },
+  { id: 2, name: 'patient2', rating: 5 },
+  { id: 3, name: 'patient3', rating: 4 },
+  { id: 4, name: 'patient4', rating: 5 },
+  { id: 5, name: 'patient5', rating: 5 },
+  { id: 6, name: 'patient6', rating: 4 }
+];
+
+stars = [1, 2, 3, 4, 5];
+
+@ViewChild('testimonialSwiper') testimonialSwiper!: ElementRef<SwiperContainer>;
+
+initializeTestimonials(): void {
+  const swiper = this.testimonialSwiper.nativeElement;
+
+  Object.assign(swiper, {
+    effect: 'cards',
+    grabCursor: true,
+    loop: true,
+    speed: 800,
+    navigation: false,
+    cardsEffect: {
+      perSlideOffset: 8,
+      perSlideRotate: 6,
+      rotate: true,
+      slideShadows: false
+    },
+    autoplay: {
+      delay: 3500,
+      disableOnInteraction: false,
+      pauseOnMouseEnter: true
+    }
+  });
+
+  swiper.initialize();
 }
 }
