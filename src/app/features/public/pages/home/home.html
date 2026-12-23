@@ -213,3 +213,69 @@
     </div>
   </div>
 </section>
+
+<section #statisticsSection class="py-12 lg:py-16 ">
+  <div class="container grid grid-cols-2 lg:grid-cols-4 gap-5">
+    @for (item of statistics; track item.name; let i = $index) {
+      <div class="group flex flex-col items-center justify-center text-center p-6 md:p-8
+       border border-primary-200 rounded-2xl hover:border-primary-600
+        hover:shadow-lg hover:-translate-y-2 transition-all duration-500">
+        <div class="size-16 md:size-20 flex items-center justify-center bg-white text-primary-600
+          rounded-2xl shadow-sm mb-4 group-hover:bg-primary-600 group-hover:text-white
+          group-hover:scale-110 transition-all duration-500">
+          <i class="fa-solid text-3xl" [class]="item.icon"></i>
+        </div>
+        <h3 class="text-3xl md:text-4xl lg:text-5xl font-bold text-primary-600 mb-2 tabular-nums">
+          {{ animatedValues()[i] }}+
+        </h3>
+        <p class="text-secondary text-base md:text-lg font-medium">
+          {{ 'home.statistics.' + item.name | translate }}
+        </p>
+      </div>
+    }
+  </div>
+</section>
+
+<section class="py-16 lg:py-24 bg-white">
+  <div class="container">
+    <div class="text-center mb-10">
+      <span class="block text-primary-600 font-semibold text-lg mb-2">
+        {{ 'home.services.badge' | translate }}
+      </span>
+      <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
+        {{ 'home.services.title' | translate }}
+      </h2>
+      <p class="text-muted text-lg max-w-2xl mx-auto">
+        {{ 'home.services.description' | translate }}
+      </p>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+      @for (service of medicalServices; track service.name) {
+        <a routerLink="/services" class="group flex items-start gap-5 p-6
+          bg-background border border-border rounded-2xl hover:border-primary-600
+          hover:shadow-lg hover:-translate-y-2 transition-all duration-500">
+          <div class="size-16 shrink-0 flex items-center justify-center bg-primary-50
+            text-primary-600 rounded-xl group-hover:bg-primary-600 group-hover:text-white
+            group-hover:scale-110 transition-all duration-500">
+            <i class="fa-solid text-2xl" [class]="service.icon"></i>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold mb-2 group-hover:text-primary-600 transition-colors duration-300">
+              {{ 'home.services.items.' + service.name + '.title' | translate }}
+            </h3>
+            <p class="text-muted leading-relaxed">
+              {{ 'home.services.items.' + service.name + '.description' | translate }}
+            </p>
+          </div>
+        </a>
+      }
+    </div>
+    <div class="text-center mt-10">
+      <a routerLink="/services" class="inline-flex items-center gap-3 bg-primary-600 text-white
+        px-6 py-3 rounded-lg font-medium hover:bg-primary-700 transition-colors duration-500">
+        {{ 'home.services.button' | translate }}
+        <i class="fa-solid fa-arrow-right rtl:rotate-180"></i>
+      </a>
+    </div>
+  </div>
+</section>

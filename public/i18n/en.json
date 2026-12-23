@@ -117,6 +117,44 @@
         "doctor5": "Dr. Mariam Khaled",
         "doctor6": "Dr. Mostafa Adel"
       }
+    },
+    "statistics": {
+      "doctors": "Specialized Doctors",
+      "departments": "Medical Departments",
+      "patients": "Patients Served",
+      "appointments": "Medical Appointments"
+    },
+    "services": {
+      "badge": "What We Offer",
+      "title": "Our Medical Services",
+      "description": "Comprehensive healthcare services designed to support your health and well-being.",
+      "button": "View All Services",
+      "items": {
+        "emergency": {
+          "title": "Emergency Care",
+          "description": "Immediate medical attention for urgent health conditions."
+        },
+        "laboratory": {
+          "title": "Laboratory Tests",
+          "description": "Diagnostic testing to support accurate medical decisions."
+        },
+        "radiology": {
+          "title": "Radiology & Imaging",
+          "description": "Medical imaging services for diagnosis and treatment."
+        },
+        "surgery": {
+          "title": "Surgical Services",
+          "description": "Specialized surgical care and patient recovery support."
+        },
+        "outpatient": {
+          "title": "Outpatient Clinics",
+          "description": "Medical consultations and routine follow-up visits."
+        },
+        "pharmacy": {
+          "title": "Pharmacy",
+          "description": "Medication services and professional pharmaceutical care."
+        }
+      }
     }
   }
 }

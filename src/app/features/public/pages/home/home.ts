@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, signal, ViewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { SwiperContainer } from 'swiper/element';
@@ -44,11 +44,27 @@ doctors = [
   { id: 6, name: 'doctor6', specialty: 'dentistry', image: 'assets/doctors/doctor-6.webp' }
 ];
 
+statistics = [
+  { name: 'doctors', value: 50, icon: 'fa-user-doctor' },
+  { name: 'departments', value: 15, icon: 'fa-hospital' },
+  { name: 'patients', value: 5000, icon: 'fa-users' },
+  { name: 'appointments', value: 10000, icon: 'fa-calendar-check' }
+];
+
 doctorBreakpoints = {
   640: { slidesPerView: 2 },
   768: { slidesPerView: 3 },
   1024: { slidesPerView: 4 }
 };
+
+medicalServices = [
+  { name: 'emergency', icon: 'fa-truck-medical' },
+  { name: 'laboratory', icon: 'fa-flask-vial' },
+  { name: 'radiology', icon: 'fa-x-ray' },
+  { name: 'surgery', icon: 'fa-bed-pulse' },
+  { name: 'outpatient', icon: 'fa-stethoscope' },
+  { name: 'pharmacy', icon: 'fa-pills' }
+];
 
 @ViewChild('doctorSwiper') doctorSwiper!: ElementRef<SwiperContainer>;
   ngAfterViewInit(): void {
@@ -69,6 +85,7 @@ doctorBreakpoints = {
   });
 
   swiper.initialize();
+  this.observeStatistics();
 }
 pauseSlider(): void {
   const swiper = this.doctorSwiper.nativeElement.swiper;
@@ -84,5 +101,40 @@ resumeSlider(): void {
 
   swiper.slideTo(swiper.activeIndex, 4000, false);
   swiper.autoplay.start();
+}
+
+@ViewChild('statisticsSection') statisticsSection!: ElementRef<HTMLElement>;
+
+animatedValues = signal<number[]>(this.statistics.map(() => 0));
+
+observeStatistics(): void {
+  const observer = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) {
+      this.animateStatistics();
+      observer.disconnect();
+    }
+  }, { threshold: 0.3 });
+
+  observer.observe(this.statisticsSection.nativeElement);
+}
+
+animateStatistics(): void {
+  const duration = 2000;
+  const startTime = performance.now();
+
+  const update = (currentTime: number) => {
+    const progress = Math.min((currentTime - startTime) / duration, 1);
+    const easing = 1 - Math.pow(1 - progress, 3);
+
+    this.animatedValues.set(
+      this.statistics.map(item => Math.floor(item.value * easing))
+    );
+
+    if (progress < 1) {
+      requestAnimationFrame(update);
+    }
+  };
+
+  requestAnimationFrame(update);
 }
 }
