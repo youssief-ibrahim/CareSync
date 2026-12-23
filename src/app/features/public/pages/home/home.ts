@@ -8,4 +8,11 @@ import { TranslatePipe } from '@ngx-translate/core';
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
-export class Home {}
+export class Home {
+  quickActions = [
+  { title: 'book', icon: 'fa-calendar-check', path: '/doctors' },
+  { title: 'doctors', icon: 'fa-user-doctor', path: '/doctors' },
+  { title: 'departments', icon: 'fa-hospital', path: '/departments' },
+  { title: 'contact', icon: 'fa-headset', path: '/contact' }
+];
+}

@@ -1,8 +1,4 @@
 {
-  "TOPBAR": {
-    "EMERGENCY": "Emergency",
-    "AVAILABLE": "Available 24/7"
-  },
   "nav": {
     "home": "Home",
     "about": "About Us",
@@ -15,12 +11,30 @@
     "menu": "Menu"
   },
   "home": {
-  "hero": {
-    "badge": "Your Trusted Healthcare Partner",
-    "title": "Exceptional Healthcare,",
-    "subtitle": "Centered Around You.",
-    "description": "Experience personalized medical care with experienced doctors advanced technology, and a dedicated team committed to your health and well-being.",
-    "explore": "Explore Departments"
+    "hero": {
+      "badge": "Your Trusted Healthcare Partner",
+      "title": "Exceptional Healthcare,",
+      "subtitle": "Centered Around You.",
+      "description": "Experience personalized medical care with experienced doctors, advanced technology, and a dedicated team committed to your health and well-being.",
+      "explore": "Explore Departments"
+    },
+    "actions": {
+      "book": {
+        "title": "Book Appointment",
+        "description": "Schedule your next visit"
+      },
+      "doctors": {
+        "title": "Find a Doctor",
+        "description": "Find the right specialist"
+      },
+      "departments": {
+        "title": "Departments",
+        "description": "Explore our specialties"
+      },
+      "contact": {
+        "title": "Contact Us",
+        "description": "We're here to help"
+      }
+    }
   }
-}
 }
