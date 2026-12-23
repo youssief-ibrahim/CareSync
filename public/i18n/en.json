@@ -35,6 +35,19 @@
         "title": "Contact Us",
         "description": "We're here to help"
       }
+    },
+    "about": {
+      "badge": "About CareSync",
+      "title": "Committed to Your Health,",
+      "subtitle": "Dedicated to Your Care.",
+      "description": "At CareSync, we believe that quality healthcare starts with understanding our patients. Our goal is to provide comprehensive medical care in a comfortable and supportive environment.",
+      "features": {
+        "doctors": "Experienced Doctors",
+        "technology": "Advanced Technology",
+        "care": "Patient-Centered Care",
+        "services": "Comprehensive Services"
+      },
+      "button": "Learn More"
     }
   }
 }

@@ -15,4 +15,5 @@ export class Home {
   { title: 'departments', icon: 'fa-hospital', path: '/departments' },
   { title: 'contact', icon: 'fa-headset', path: '/contact' }
 ];
+ aboutFeatures = ['doctors','technology','care','services'];
 }
