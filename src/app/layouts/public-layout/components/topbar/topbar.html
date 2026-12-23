@@ -1,1 +1,31 @@
-<p>topbar works!</p>
+<div class="bg-secondary text-white py-2 text-sm">
+  <div class="container flex items-center justify-between">
+
+    <div class="flex items-center gap-5">
+      <a href="tel:16000" class="flex items-center gap-2 hover:text-primary-300 transition-colors">
+        <i class="fa-solid fa-phone"></i>
+        <span>{{ 'TOPBAR.EMERGENCY' | translate }}:</span>
+        <span dir="ltr">16000</span>
+      </a>
+
+      <a href="mailto:info@caresync.example" class="hidden md:flex items-center gap-2 hover:text-primary-300 transition-colors">
+        <i class="fa-regular fa-envelope"></i>
+        <span>info@caresync.example</span>
+      </a>
+    </div>
+
+    <div class="flex items-center gap-5">
+      <div class="hidden lg:flex items-center gap-2">
+        <i class="fa-regular fa-clock"></i>
+        <span>{{ 'TOPBAR.AVAILABLE' | translate }}</span>
+      </div>
+
+      <button type="button" (click)="languageService.toggleLanguage()"
+        class="flex items-center gap-2 cr hover:text-primary-300 transition-colors">
+        <i class="fa-solid fa-globe"></i>
+        {{ languageService.currentLanguage() === 'en' ? 'العربية' : 'English' }}
+      </button>
+    </div>
+
+  </div>
+</div>

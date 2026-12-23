@@ -1,1 +1,6 @@
-{} 
+{
+  "TOPBAR": {
+    "EMERGENCY": "Emergency",
+    "AVAILABLE": "Available 24/7"
+  }
+}
