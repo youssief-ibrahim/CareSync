@@ -39,11 +39,12 @@
       <div>
         <h3 class="text-xl font-bold mb-6">{{ 'footer.departments' | translate }}</h3>
         <ul class="flex flex-col gap-4">
-          @for (department of departments; track department) {
+          @for (department of departments(); track department.departmentId) {
             <li>
-              <a routerLink="/departments" class="inline-flex items-center gap-3 text-slate-400
+              <a [routerLink]="['/departments', department.departmentId]"
+                class="inline-flex items-center gap-3 text-slate-400
                 hover:text-primary-400 transition-colors duration-300">
-                {{ 'footer.specialties.' + department | translate }}
+                {{ department.name }}
               </a>
             </li>
           }

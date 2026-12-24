@@ -1,1 +1,74 @@
-<p>department-details works!</p>
+@if (department(); as item) {
+  <section class="py-16 lg:py-24 bg-primary-50">
+    <div class="container text-center">
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-5">
+        {{ item.name }}
+      </h1>
+      <div class="flex flex-wrap items-center justify-center gap-3 text-muted">
+        <a routerLink="/" class="hover:text-primary-600 transition-colors">
+          {{ 'nav.home' | translate }}
+        </a>
+        <i class="fa-solid fa-angle-right text-xs rtl:rotate-180"></i>
+        <a routerLink="/departments" class="hover:text-primary-600 transition-colors">
+          {{ 'nav.departments' | translate }}
+        </a>
+        <i class="fa-solid fa-angle-right text-xs rtl:rotate-180"></i>
+        <span class="text-primary-600 font-medium">{{ item.name }}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 lg:py-24 bg-white">
+    <div class="container grid grid-cols-1 lg:grid-cols-2 items-center gap-12">
+      <div class="overflow-hidden rounded-3xl">
+        <img src="assets/about.png" [alt]="item.name"
+          class="w-full h-[350px] lg:h-[450px] object-cover">
+      </div>
+      <div>
+        <span class="inline-block bg-primary-50 text-primary-600 px-4 py-2 rounded-full font-medium mb-5">
+          {{ 'departmentdetails.badge' | translate }}
+        </span>
+        <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-6">
+          {{ item.name }}
+        </h2>
+        <p class="text-muted text-lg leading-relaxed mb-8">
+          {{ 'departmentdetails.description' | translate }}
+        </p>
+        <div class="flex flex-wrap items-center gap-4">
+          <a routerLink="/doctors" [queryParams]="{ departmentId: item.departmentId }"
+            class="inline-flex items-center justify-center gap-3 bg-primary-600 hover:bg-primary-700
+            text-white px-6 py-3.5 rounded-xl font-medium transition-colors">
+            <i class="fa-solid fa-user-doctor"></i>
+            {{ 'departmentdetails.doctors' | translate }}
+            </a>
+          <a routerLink="/contact"
+            class="inline-flex items-center justify-center gap-3 border border-primary-600
+            text-primary-600 hover:bg-primary-50 px-6 py-3.5 rounded-xl font-medium transition-colors">
+            <i class="fa-solid fa-headset"></i>
+            {{ 'nav.contact' | translate }}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 lg:py-24 bg-secondary text-white">
+    <div class="container text-center">
+      <div class="size-20 mx-auto flex items-center justify-center bg-white/10 rounded-2xl mb-6">
+        <i class="fa-solid fa-hospital text-3xl"></i>
+      </div>
+      <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-5">
+        {{ 'departmentdetails.cta.title' | translate }}
+      </h2>
+      <p class="text-white/70 text-lg max-w-2xl mx-auto mb-8">
+        {{ 'departmentdetails.cta.description' | translate }}
+      </p>
+      <a routerLink="/departments"
+        class="inline-flex items-center justify-center gap-3 bg-primary-600 hover:bg-primary-700
+        text-white px-7 py-4 rounded-xl font-medium transition-colors">
+        <i class="fa-solid fa-arrow-left rtl:rotate-180"></i>
+        {{ 'departmentdetails.back' | translate }}
+      </a>
+    </div>
+  </section>
+}

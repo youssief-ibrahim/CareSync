@@ -290,43 +290,20 @@
     "description": "Try searching with a different keyword.",
     "button": "Clear Search"
   },
-  "items": {
-    "cardiology": {
-      "title": "Cardiology",
-      "description": "Diagnosis and management of heart and cardiovascular conditions."
-    },
-    "neurology": {
-      "title": "Neurology",
-      "description": "Specialized care for brain, spinal cord, and nervous system disorders."
-    },
-    "orthopedics": {
-      "title": "Orthopedics",
-      "description": "Care for bone, joint, muscle, and musculoskeletal conditions."
-    },
-    "pediatrics": {
-      "title": "Pediatrics",
-      "description": "Healthcare services for infants, children, and adolescents."
-    },
-    "ophthalmology": {
-      "title": "Ophthalmology",
-      "description": "Eye examinations, vision care, and management of eye conditions."
-    },
-    "dentistry": {
-      "title": "Dentistry",
-      "description": "Comprehensive dental care and oral health services."
-    },
-    "dermatology": {
-      "title": "Dermatology",
-      "description": "Diagnosis and management of skin, hair, and nail conditions."
-    },
-    "internalmedicine": {
-      "title": "Internal Medicine",
-      "description": "Medical care for adults and management of chronic conditions."
-    },
-    "ent": {
-      "title": "Ear, Nose & Throat",
-      "description": "Specialized care for ear, nose, and throat conditions."
-    }
+  "error": {
+    "title": "Something went wrong",
+    "description": "Unable to load departments. Please try again.",
+    "button": "Try Again"
+  }
+},
+"departmentdetails": {
+  "badge": "Medical Department",
+  "description": "Explore our healthcare services and connect with our medical professionals to find the right care for your needs.",
+  "doctors": "Find a Doctor",
+  "back": "Back to Departments",
+  "cta": {
+    "title": "Explore More Medical Departments",
+    "description": "Discover our medical specialties and find the healthcare services that suit your needs."
   }
 }
 }
