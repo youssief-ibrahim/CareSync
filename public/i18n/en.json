@@ -2,13 +2,15 @@
   "nav": {
     "home": "Home",
     "about": "About Us",
-    "departments": "Departments",
+    "departments": "Medical Departments",
     "doctors": "Doctors",
     "services": "Services",
     "contact": "Contact Us",
     "login": "Login",
     "book": "Book Appointment",
-    "menu": "Menu"
+    "menu": "Menu",
+    "language": "Language",
+    "loginLater": "Login is not available yet."
   },
   "home": {
     "hero": {
@@ -54,32 +56,7 @@
       "title": "Our Departments",
       "description": "Explore our specialized medical departments and find the right care for your needs.",
       "button": "View All Departments",
-      "items": {
-        "cardiology": {
-          "title": "Cardiology",
-          "description": "Specialized care for your heart and cardiovascular health."
-        },
-        "neurology": {
-          "title": "Neurology",
-          "description": "Diagnosis and treatment of neurological conditions."
-        },
-        "orthopedics": {
-          "title": "Orthopedics",
-          "description": "Comprehensive care for bones, joints, and muscles."
-        },
-        "pediatrics": {
-          "title": "Pediatrics",
-          "description": "Dedicated healthcare for infants, children, and adolescents."
-        },
-        "ophthalmology": {
-          "title": "Ophthalmology",
-          "description": "Specialized eye care and vision treatment."
-        },
-        "dentistry": {
-          "title": "Dentistry",
-          "description": "Comprehensive dental care for a healthy smile."
-        }
-      }
+      "details": "Department details"
     },
     "whyChooseUs": {
       "badge": "Why Choose Us",
@@ -109,26 +86,23 @@
       "title": "Meet Our Doctors",
       "description": "Meet our dedicated medical professionals committed to providing personalized healthcare.",
       "button": "View All Doctors",
-      "names": {
-        "doctor1": "Dr. Ahmed Hassan",
-        "doctor2": "Dr. Mohamed Ali",
-        "doctor3": "Dr. Omar Ibrahim",
-        "doctor4": "Dr. Sara Mahmoud",
-        "doctor5": "Dr. Mariam Khaled",
-        "doctor6": "Dr. Mostafa Adel"
-      }
+      "bookingLater": "Appointment booking is not available yet.",
+      "available": "Available",
+      "unavailable": "Unavailable",
+      "experience": "Years of experience",
+      "fee": "Consultation fee",
+      "profile": "Doctor profile"
     },
     "statistics": {
       "doctors": "Specialized Doctors",
       "departments": "Medical Departments",
-      "patients": "Patients Served",
-      "appointments": "Medical Appointments"
+      "available": "Available doctors",
+      "specialties": "Specialties represented"
     },
     "services": {
       "badge": "What We Offer",
       "title": "Our Medical Services",
       "description": "Comprehensive healthcare services designed to support your health and well-being.",
-      "button": "View All Services",
       "items": {
         "emergency": {
           "title": "Emergency Care",
@@ -159,151 +133,38 @@
     "testimonials": {
       "badge": "Patient Testimonials",
       "title": "What Our Patients Say",
-      "description": "Discover experiences shared by our patients.",
-      "patient": "Sample Patient",
-      "items": {
-        "patient1": {
-          "name": "Ahmed Hassan",
-          "review": "Excellent medical care and a professional team. The appointment booking process was very easy."
-        },
-        "patient2": {
-          "name": "Sara Mohamed",
-          "review": "The doctors were attentive and explained everything clearly. A very comfortable experience."
-        },
-        "patient3": {
-          "name": "Omar Ali",
-          "review": "Organized services, friendly staff, and a smooth experience from booking to consultation."
-        },
-        "patient4": {
-          "name": "Mariam Khaled",
-          "review": "I appreciated the attention to detail and the care provided throughout my visit."
-        },
-        "patient5": {
-          "name": "Mostafa Ibrahim",
-          "review": "A professional medical team and an easy appointment scheduling experience."
-        },
-        "patient6": {
-          "name": "Nour Mahmoud",
-          "review": "Helpful staff and a welcoming environment. Everything was well organized."
-        }
-      }
+      "description": "Discover experiences shared by our patients."
     },
     "cta": {
       "badge": "Your Health Comes First",
-      "title": "the First Step Towards",
+      "title": "Take the First Step Towards",
       "subtitle": "Better Health.",
       "description": "Book your appointment with our medical specialists and experience healthcare focused on your needs."
     }
   },
   "footer": {
-  "description": "CareSync is a healthcare management platform dedicated to connecting patients with medical professionals and simplifying access to healthcare services.",
-  "quicklinks": "Quick Links",
-  "departments": "Medical Departments",
-  "contact": "Contact Information",
-  "address": "Cairo, Egypt",
-  "hours": "Contact us for working hours",
-  "copyright": "All rights reserved.",
-  "madewith": "Made with",
-  "forhealthcare": "for better healthcare.",
-  "specialties": {
-    "cardiology": "Cardiology",
-    "neurology": "Neurology",
-    "orthopedics": "Orthopedics",
-    "pediatrics": "Pediatrics",
-    "ophthalmology": "Ophthalmology",
-    "dentistry": "Dentistry"
+    "description": "CareSync is a healthcare management platform dedicated to connecting patients with medical professionals and simplifying access to healthcare services.",
+    "quicklinks": "Quick Links",
+    "departments": "Medical Departments",
+    "contact": "Contact Information",
+    "copyright": "All rights reserved.",
+    "madewith": "Made with",
+    "forhealthcare": "for better healthcare.",
+    "pending": "Phone, email and visiting hours have not been published yet."
+  },
+  "state": {
+    "retry": "Try again",
+    "error": "Could not load this information.",
+    "offline": "Could not reach CareSync.",
+    "loading": "Loading…",
+    "departments": "No departments to display yet.",
+    "doctors": "No doctors to display yet.",
+    "reviews": "No patient reviews to display yet.",
+    "partial": "Some reviews could not be loaded.",
+    "previous": "Previous",
+    "next": "Next",
+    "pause": "Pause slideshow",
+    "play": "Play slideshow",
+    "rating": "Rating"
   }
-},
-"about": {
-  "header": {
-    "title": "About Us"
-  },
-  "intro": {
-    "badge": "About CareSync",
-    "title": "Connecting People with Better Healthcare",
-    "description": "CareSync is a healthcare management platform designed to simplify the connection between patients, doctors, and healthcare professionals.",
-    "details": "Our platform brings medical departments, appointment management, and healthcare services together in one organized digital experience, with a focus on accessibility, quality, and patient care.",
-    "button": "Explore Our Departments"
-  },
-  "goals": {
-    "badge": "Our Purpose",
-    "title": "Our Mission & Vision",
-    "items": {
-      "mission": {
-        "title": "Our Mission",
-        "description": "To simplify access to healthcare through reliable digital solutions that support patients and medical professionals."
-      },
-      "vision": {
-        "title": "Our Vision",
-        "description": "To build a connected healthcare experience where technology contributes to more accessible, efficient, and patient-centered care."
-      }
-    }
-  },
-  "values": {
-    "badge": "Our Core Values",
-    "title": "What Drives Us Forward",
-    "description": "The principles that guide our approach to healthcare and technology.",
-    "items": {
-      "care": {
-        "title": "Patient-Centered Care",
-        "description": "Putting patients and their needs at the center of every decision."
-      },
-      "excellence": {
-        "title": "Excellence",
-        "description": "Striving for quality and continuous improvement in healthcare services."
-      },
-      "integrity": {
-        "title": "Integrity",
-        "description": "Building trust through honesty, transparency, and responsibility."
-      },
-      "innovation": {
-        "title": "Innovation",
-        "description": "Using technology to simplify and improve the healthcare experience."
-      },
-      "teamwork": {
-        "title": "Teamwork",
-        "description": "Supporting collaboration between healthcare professionals."
-      },
-      "safety": {
-        "title": "Patient Safety",
-        "description": "Prioritizing patient safety, privacy, and responsible data management."
-      }
-    }
-  },
-  "cta": {
-    "title": "Your Journey to Better Healthcare Starts Here",
-    "description": "Explore our medical departments and connect with healthcare professionals.",
-    "doctors": "Meet Our Doctors"
-  }
-},
-"departments": {
-  "header": {
-    "title": "Medical Departments"
-  },
-  "badge": "Our Specialties",
-  "title": "Explore Our Medical Departments",
-  "description": "Discover our medical specialties and find the healthcare services that meet your needs.",
-  "search": "Search departments...",
-  "details": "View Details",
-  "empty": {
-    "title": "No Departments Found",
-    "description": "Try searching with a different keyword.",
-    "button": "Clear Search"
-  },
-  "error": {
-    "title": "Something went wrong",
-    "description": "Unable to load departments. Please try again.",
-    "button": "Try Again"
-  }
-},
-"departmentdetails": {
-  "badge": "Medical Department",
-  "description": "Explore our healthcare services and connect with our medical professionals to find the right care for your needs.",
-  "doctors": "Find a Doctor",
-  "back": "Back to Departments",
-  "cta": {
-    "title": "Explore More Medical Departments",
-    "description": "Discover our medical specialties and find the healthcare services that suit your needs."
-  }
-}
 }
