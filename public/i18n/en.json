@@ -2,169 +2,97 @@
   "nav": {
     "home": "Home",
     "about": "About Us",
-    "departments": "Medical Departments",
+    "departments": "Departments",
     "doctors": "Doctors",
-    "services": "Services",
     "contact": "Contact Us",
     "login": "Login",
     "book": "Book Appointment",
-    "menu": "Menu",
-    "language": "Language",
-    "loginLater": "Login is not available yet."
-  },
-  "home": {
-    "hero": {
-      "badge": "Your Trusted Healthcare Partner",
-      "title": "Exceptional Healthcare,",
-      "subtitle": "Centered Around You.",
-      "description": "Experience personalized medical care with experienced doctors, advanced technology, and a dedicated team committed to your health and well-being.",
-      "explore": "Explore Departments"
-    },
-    "actions": {
-      "book": {
-        "title": "Book Appointment",
-        "description": "Schedule your next visit"
-      },
-      "doctors": {
-        "title": "Find a Doctor",
-        "description": "Find the right specialist"
-      },
-      "departments": {
-        "title": "Departments",
-        "description": "Explore our specialties"
-      },
-      "contact": {
-        "title": "Contact Us",
-        "description": "We're here to help"
-      }
-    },
-    "about": {
-      "badge": "About CareSync",
-      "title": "Committed to Your Health,",
-      "subtitle": "Dedicated to Your Care.",
-      "description": "At CareSync, we believe that quality healthcare starts with understanding our patients. Our goal is to provide comprehensive medical care in a comfortable and supportive environment.",
-      "features": {
-        "doctors": "Experienced Doctors",
-        "technology": "Advanced Technology",
-        "care": "Patient-Centered Care",
-        "services": "Comprehensive Services"
-      },
-      "button": "Learn More"
-    },
-    "departments": {
-      "badge": "Medical Specialties",
-      "title": "Our Departments",
-      "description": "Explore our specialized medical departments and find the right care for your needs.",
-      "button": "View All Departments",
-      "details": "Department details"
-    },
-    "whyChooseUs": {
-      "badge": "Why Choose Us",
-      "title": "Your Health Deserves the Best Care",
-      "description": "We focus on delivering reliable healthcare through medical expertise, modern technology, and personalized attention.",
-      "items": {
-        "team": {
-          "title": "Expert Medical Team",
-          "description": "Dedicated doctors and healthcare professionals."
-        },
-        "equipment": {
-          "title": "Modern Equipment",
-          "description": "Advanced medical and diagnostic technology."
-        },
-        "safety": {
-          "title": "Patient Safety",
-          "description": "Your safety and comfort come first."
-        },
-        "support": {
-          "title": "Dedicated Support",
-          "description": "Supporting you throughout your healthcare journey."
-        }
-      }
-    },
-    "doctors": {
-      "badge": "Our Medical Team",
-      "title": "Meet Our Doctors",
-      "description": "Meet our dedicated medical professionals committed to providing personalized healthcare.",
-      "button": "View All Doctors",
-      "bookingLater": "Appointment booking is not available yet.",
-      "available": "Available",
-      "unavailable": "Unavailable",
-      "experience": "Years of experience",
-      "fee": "Consultation fee",
-      "profile": "Doctor profile"
-    },
-    "statistics": {
-      "doctors": "Specialized Doctors",
-      "departments": "Medical Departments",
-      "available": "Available doctors",
-      "specialties": "Specialties represented"
-    },
-    "services": {
-      "badge": "What We Offer",
-      "title": "Our Medical Services",
-      "description": "Comprehensive healthcare services designed to support your health and well-being.",
-      "items": {
-        "emergency": {
-          "title": "Emergency Care",
-          "description": "Immediate medical attention for urgent health conditions."
-        },
-        "laboratory": {
-          "title": "Laboratory Tests",
-          "description": "Diagnostic testing to support accurate medical decisions."
-        },
-        "radiology": {
-          "title": "Radiology & Imaging",
-          "description": "Medical imaging services for diagnosis and treatment."
-        },
-        "surgery": {
-          "title": "Surgical Services",
-          "description": "Specialized surgical care and patient recovery support."
-        },
-        "outpatient": {
-          "title": "Outpatient Clinics",
-          "description": "Medical consultations and routine follow-up visits."
-        },
-        "pharmacy": {
-          "title": "Pharmacy",
-          "description": "Medication services and professional pharmaceutical care."
-        }
-      }
-    },
-    "testimonials": {
-      "badge": "Patient Testimonials",
-      "title": "What Our Patients Say",
-      "description": "Discover experiences shared by our patients."
-    },
-    "cta": {
-      "badge": "Your Health Comes First",
-      "title": "Take the First Step Towards",
-      "subtitle": "Better Health.",
-      "description": "Book your appointment with our medical specialists and experience healthcare focused on your needs."
-    }
+    "menu": "Menu"
   },
   "footer": {
-    "description": "CareSync is a healthcare management platform dedicated to connecting patients with medical professionals and simplifying access to healthcare services.",
-    "quicklinks": "Quick Links",
-    "departments": "Medical Departments",
-    "contact": "Contact Information",
-    "copyright": "All rights reserved.",
-    "madewith": "Made with",
-    "forhealthcare": "for better healthcare.",
-    "pending": "Phone, email and visiting hours have not been published yet."
+  "description": "CareSync is a healthcare management platform dedicated to connecting patients with medical professionals and simplifying access to healthcare services.",
+  "quicklinks": "Quick Links",
+  "departments": "Medical Departments",
+  "viewall": "View All Departments",
+  "contact": "Contact Information",
+  "address": "Cairo, Egypt",
+  "hours": "Contact us for working hours",
+  "copyright": "All rights reserved.",
+  "madewith": "Made with",
+  "forhealthcare": "for better healthcare."
   },
-  "state": {
-    "retry": "Try again",
-    "error": "Could not load this information.",
-    "offline": "Could not reach CareSync.",
-    "loading": "Loading…",
-    "departments": "No departments to display yet.",
-    "doctors": "No doctors to display yet.",
-    "reviews": "No patient reviews to display yet.",
-    "partial": "Some reviews could not be loaded.",
-    "previous": "Previous",
-    "next": "Next",
-    "pause": "Pause slideshow",
-    "play": "Play slideshow",
-    "rating": "Rating"
+  "home": {
+  "hero": {
+    "badge": "Your Trusted Healthcare Partner",
+    "title": "Exceptional Healthcare,",
+    "subtitle": "Centered Around You.",
+    "description": "Experience personalized medical care with experienced doctors, advanced technology, and a dedicated team committed to your health and well-being.",
+    "explore": "Explore Departments"
+  },
+  "quickActions": {
+  "book": {
+    "title": "Book Appointment",
+    "description": "Schedule your next visit"
+  },
+  "doctors": {
+    "title": "Find a Doctor",
+    "description": "Meet our medical specialists"
+  },
+  "departments": {
+    "title": "Medical Departments",
+    "description": "Explore our specialties"
+  },
+  "contact": {
+    "title": "Contact Us",
+    "description": "Get in touch with our team"
   }
+},
+"departments": {
+  "badge": "Our Specialties",
+  "title": "Medical Departments",
+  "description": "Explore our specialized medical departments and find the right care for your health needs.",
+  "details": "View Details",
+  "viewAll": "View All Departments"
+},
+"whyChooseUs": {
+  "badge": "Why Choose Us",
+  "title": "Your Health Deserves the Best Care",
+  "description": "We focus on delivering reliable healthcare through medical expertise, modern technology, and personalized attention.",
+  "items": {
+    "team": {
+      "title": "Expert Medical Team",
+      "description": "Dedicated doctors and healthcare professionals."
+    },
+    "equipment": {
+      "title": "Modern Equipment",
+      "description": "Advanced medical and diagnostic technology."
+    },
+    "safety": {
+      "title": "Patient Safety",
+      "description": "Your safety and comfort come first."
+    },
+    "support": {
+      "title": "Dedicated Support",
+      "description": "Supporting you throughout your healthcare journey."
+    }
+  }
+},
+"doctors": {
+  "badge": "Our Medical Team",
+  "title": "Meet Our Doctors",
+  "description": "Meet our experienced medical specialists dedicated to providing exceptional healthcare.",
+  "available": "Available",
+  "unavailable": "Unavailable",
+  "experience": "Years Exp.",
+  "currency": "EGP",
+  "details": "View Profile",
+  "viewAll": "View All Doctors"
+},
+"statistics": {
+  "doctors": "Expert Doctors",
+  "departments": "Medical Departments",
+  "patients": "Registered Patients",
+  "appointments": "Appointments"
+}
+}
 }

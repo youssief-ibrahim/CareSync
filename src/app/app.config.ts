@@ -7,9 +7,11 @@ import {
 import { provideRouter, withInMemoryScrolling, withViewTransitions } from '@angular/router';
 
 import { routes } from './app.routes';
-import { provideHttpClient, withFetch } from '@angular/common/http';
+import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
 import { provideTranslateService } from '@ngx-translate/core';
 import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
+import { languageInterceptor } from './core/interceptors/language/language-interceptor';
+import { errorInterceptor } from './core/interceptors/error/error-interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -20,7 +22,7 @@ export const appConfig: ApplicationConfig = {
       withViewTransitions(),
       withInMemoryScrolling({ scrollPositionRestoration: 'top', anchorScrolling: 'enabled' }),
     ),
-    provideHttpClient(withFetch()),
+    provideHttpClient(withFetch(), withInterceptors([languageInterceptor,errorInterceptor,]),),
     provideToastr({
       timeOut: 3000,
       positionClass: 'toast-top-right',
