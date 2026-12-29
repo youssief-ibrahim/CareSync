@@ -159,6 +159,12 @@
     "title": "Our Medical Specialties",
     "description": "Discover the specialized medical services available in this department.",
     "empty": "No specialties available at the moment."
-  }
+  },
+  "doctors": {
+  "badge": "Our Medical Team",
+  "title": "Meet Our Doctors",
+  "description": "Meet the specialized doctors providing medical care in this department.",
+  "empty": "No doctors available in this department at the moment."
+}
 }
 }

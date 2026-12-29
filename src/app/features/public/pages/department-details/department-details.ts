@@ -8,6 +8,8 @@ import { IDepartment } from '../../../../core/interfaces/idepartment';
 import { ImageUrlPipe } from '../../../../shared/pipes/image-url/image-url-pipe';
 import { ISpecialty } from '../../../../core/interfaces/ispecialty';
 import { Specialty } from '../../../../core/services/specialty/specialty';
+import { Doctor } from '../../../../core/services/doctor/doctor';
+import { IDoctor } from '../../../../core/interfaces/idoctor';
 
 @Component({
   selector: 'app-department-details',
@@ -20,10 +22,12 @@ export class DepartmentDetails {
   private readonly activatedRoute = inject(ActivatedRoute);
   private readonly languageService = inject(Language);
   private readonly specialtyService = inject(Specialty);
+  private readonly doctorService = inject(Doctor);
 
   private readonly params = toSignal(this.activatedRoute.paramMap);
   readonly department = signal<IDepartment | null>(null);
   readonly specialties = signal<ISpecialty[]>([]);
+  readonly doctors = signal<IDoctor[]>([]);
 
   constructor() {
     effect(() => {
@@ -32,6 +36,7 @@ export class DepartmentDetails {
       if (id > 0) {
         this.getDepartment(id);
         this.getSpecialties(id);
+         this.getDoctors(id);
       }
     });
   }
@@ -48,6 +53,11 @@ getSpecialties(id: number): void {
     next: (res: ISpecialty[]) => {
       this.specialties.set(res.filter(s => s.departmentId === id));
     }
+  });
+}
+getDoctors(id: number): void {
+  this.doctorService.getAll({ departmentId: id }).subscribe({
+    next: (res) => this.doctors.set(res)
   });
 }
 }
