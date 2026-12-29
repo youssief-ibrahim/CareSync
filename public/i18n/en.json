@@ -191,5 +191,21 @@
     "title": "No Doctors Found",
     "description": "Try changing your search or filters to find the right doctor."
   }
+},
+"doctorDetails": {
+  "badge": "Doctor Profile",
+  "department": "Department",
+  "specialty": "Specialty",
+  "experience": "Years of Experience",
+  "fee": "Consultation Fee",
+  "about": "About the Doctor",
+  "reviews": {
+    "badge": "Patient Feedback",
+    "title": "Patient Reviews",
+    "description": "Discover what patients say about their experience with this doctor.",
+    "count": "Reviews",
+    "empty": "No Reviews Yet",
+    "emptyDescription": "This doctor has not received any reviews yet."
+  }
 }
 }
