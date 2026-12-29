@@ -1,0 +1,5 @@
+@reference "../../../../../styles.css";
+
+.form-input {
+  @apply w-full px-4 py-3 bg-white border border-border rounded-xl text-secondary placeholder:text-slate-400 focus:outline-none focus:border-primary-600 focus:ring-1 focus:ring-primary-600 transition-all duration-300;
+}

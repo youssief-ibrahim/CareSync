@@ -224,5 +224,93 @@
   "Thursday": "الخميس",
   "Friday": "الجمعة",
   "Saturday": "السبت"
+},
+"about": {
+  "badge": "About CareSync",
+  "title": "Healthcare Made Better",
+  "description": "Connecting patients with medical professionals through a simple, accessible and reliable healthcare platform.",
+  "story": {
+    "badge": "Who We Are",
+    "title": "Your Health Is Our Priority",
+    "imageLabel": "Connected Healthcare",
+    "paragraph1": "CareSync is a digital healthcare platform designed to simplify access to medical services and connect patients with healthcare professionals.",
+    "paragraph2": "Our platform brings medical departments, doctors, appointment scheduling and patient reviews together in one convenient place, making healthcare easier to access and manage."
+  },
+  "principles": {
+    "badge": "What Drives Us",
+    "title": "Our Mission, Vision & Values",
+    "description": "The principles behind our commitment to a better healthcare experience.",
+    "mission": {
+      "title": "Our Mission",
+      "description": "To simplify access to healthcare through technology and help patients connect with the right medical professionals."
+    },
+    "vision": {
+      "title": "Our Vision",
+      "description": "To create a connected healthcare experience that is accessible, efficient and centered around patients."
+    },
+    "values": {
+      "title": "Our Values",
+      "description": "We believe in trust, compassion, transparency and putting patient needs at the center of every decision."
+    }
+  },
+  "statistics": {
+    "badge": "CareSync in Numbers",
+    "title": "Growing Together",
+    "description": "Discover the doctors, departments, patients and appointments connected through our platform."
+  }
+},
+"contact": {
+  "title": "Contact Us",
+  "description": "Have a question about our healthcare services or need help booking an appointment? We're here to help.",
+  "info": {
+    "badge": "Contact Information",
+    "title": "We're Here to Help",
+    "description": "Choose the best way to get in touch with us.",
+    "phone": {
+      "title": "Call Us",
+      "value": "Phone support"
+    },
+    "email": {
+      "title": "Email Us",
+      "value": "General inquiries"
+    },
+    "hours": {
+      "title": "Working Hours",
+      "value": "Check your doctor's schedule"
+    }
+  },
+  "form": {
+    "badge": "Send Us a Message",
+    "title": "How Can We Help You?",
+    "description": "Fill out the form below and tell us how we can assist you.",
+    "fullName": "Full Name",
+    "fullNamePlaceholder": "Enter your full name",
+    "phone": "Phone Number",
+    "email": "Email Address",
+    "subject": "Subject",
+    "subjectPlaceholder": "Enter your subject",
+    "inquiryType": "Inquiry Type",
+    "selectType": "Select inquiry type",
+    "message": "Your Message",
+    "messagePlaceholder": "Tell us how we can help you...",
+    "send": "Send Message",
+    "demo": "Demo form. Message delivery is not enabled yet."
+  },
+  "inquiryTypes": {
+    "general": "General Inquiry",
+    "appointment": "Appointment Booking",
+    "technical": "Technical Support",
+    "complaint": "Complaint",
+    "other": "Other"
+  },
+  "validation": {
+    "fullName": "Please enter at least 3 characters.",
+    "phone": "Please enter a valid phone number.",
+    "email": "Please enter a valid email address.",
+    "subject": "Subject is required.",
+    "inquiryType": "Please select an inquiry type.",
+    "message": "Please enter at least 10 characters."
+  }
 }
+
 }

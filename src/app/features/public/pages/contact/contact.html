@@ -1,0 +1,171 @@
+<section class="relative overflow-hidden bg-primary-50 py-20 lg:py-28">
+  <i class="fa-solid fa-headset absolute -start-16 top-1/2 -translate-y-1/2 text-[280px] lg:text-[420px] text-primary-600/10 pointer-events-none"></i>
+
+  <div class="container relative z-10 text-center">
+    <h1 class="text-4xl md:text-6xl font-bold text-secondary mb-6">
+      {{ 'contact.title' | translate }}
+    </h1>
+    <p class="text-muted text-lg leading-relaxed max-w-2xl mx-auto">
+      {{ 'contact.description' | translate }}
+    </p>
+  </div>
+</section>
+
+<section class="py-16 lg:py-24 bg-white">
+  <div class="container">
+    <div class="text-center mb-12">
+      <span class="inline-block bg-primary-50 text-primary-600 px-4 py-2 rounded-full font-medium mb-4">
+        {{ 'contact.info.badge' | translate }}
+      </span>
+      <h2 class="text-3xl md:text-5xl font-bold text-secondary mb-5">
+        {{ 'contact.info.title' | translate }}
+      </h2>
+      <p class="text-muted text-lg">
+        {{ 'contact.info.description' | translate }}
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+      @for (item of contactItems; track item.key) {
+        <div class="group bg-white border border-border rounded-2xl p-8 hover:-translate-y-2 hover:border-primary-500 hover:shadow-lg transition-all duration-700 ease-in-out">
+          <div class="size-14 bg-primary-600 text-white rounded-xl flex items-center justify-center mb-5 group-hover:bg-primary-700 transition-all duration-700">
+            <i class="fa-solid text-xl" [class]="item.icon"></i>
+          </div>
+          <h3 class="text-xl font-bold text-secondary mb-3">
+            {{ ('contact.info.' + item.key + '.title') | translate }}
+          </h3>
+          <p class="text-muted">
+            {{ ('contact.info.' + item.key + '.value') | translate }}
+          </p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="relative overflow-hidden py-16 lg:py-24 bg-background">
+  <i class="fa-regular fa-envelope absolute -end-24 top-1/2 -translate-y-1/2 text-[300px] lg:text-[500px] text-primary-600/5 pointer-events-none"></i>
+
+  <div class="container relative z-10">
+    <div class="text-center mb-12">
+      <span class="inline-block bg-primary-100 text-primary-600 px-4 py-2 rounded-full font-medium mb-4">
+        {{ 'contact.form.badge' | translate }}
+      </span>
+      <h2 class="text-3xl md:text-5xl font-bold text-secondary mb-5">
+        {{ 'contact.form.title' | translate }}
+      </h2>
+      <p class="text-muted text-lg">
+        {{ 'contact.form.description' | translate }}
+      </p>
+    </div>
+
+    <div class="max-w-3xl mx-auto bg-white border border-border rounded-3xl shadow-lg p-6 md:p-10">
+      <form [formGroup]="contactForm" (ngSubmit)="submit()" class="space-y-6">
+        <div class="grid md:grid-cols-2 gap-6">
+          <div>
+            <label for="fullName" class="block font-medium text-secondary mb-2">
+              {{ 'contact.form.fullName' | translate }}
+              <span class="text-red-500">*</span>
+            </label>
+            <input id="fullName" type="text" formControlName="fullName"
+              [placeholder]="'contact.form.fullNamePlaceholder' | translate"
+              class="form-input">
+            @if (contactForm.controls.fullName.touched && contactForm.controls.fullName.invalid) {
+              <p class="text-red-500 text-sm mt-2">
+                {{ 'contact.validation.fullName' | translate }}
+              </p>
+            }
+          </div>
+
+          <div>
+            <label for="phone" class="block font-medium text-secondary mb-2">
+              {{ 'contact.form.phone' | translate }}
+            </label>
+            <input id="phone" type="tel" formControlName="phone" dir="ltr"
+              placeholder="01xxxxxxxxx" class="form-input">
+            @if (contactForm.controls.phone.touched && contactForm.controls.phone.invalid) {
+              <p class="text-red-500 text-sm mt-2">
+                {{ 'contact.validation.phone' | translate }}
+              </p>
+            }
+          </div>
+
+          <div>
+            <label for="email" class="block font-medium text-secondary mb-2">
+              {{ 'contact.form.email' | translate }}
+              <span class="text-red-500">*</span>
+            </label>
+            <input id="email" type="email" formControlName="email" dir="ltr"
+              placeholder="example@email.com" class="form-input">
+            @if (contactForm.controls.email.touched && contactForm.controls.email.invalid) {
+              <p class="text-red-500 text-sm mt-2">
+                {{ 'contact.validation.email' | translate }}
+              </p>
+            }
+          </div>
+
+          <div>
+            <label for="subject" class="block font-medium text-secondary mb-2">
+              {{ 'contact.form.subject' | translate }}
+              <span class="text-red-500">*</span>
+            </label>
+            <input id="subject" type="text" formControlName="subject"
+              [placeholder]="'contact.form.subjectPlaceholder' | translate"
+              class="form-input">
+            @if (contactForm.controls.subject.touched && contactForm.controls.subject.invalid) {
+              <p class="text-red-500 text-sm mt-2">
+                {{ 'contact.validation.subject' | translate }}
+              </p>
+            }
+          </div>
+        </div>
+
+        <div>
+          <label for="inquiryType" class="block font-medium text-secondary mb-2">
+            {{ 'contact.form.inquiryType' | translate }}
+            <span class="text-red-500">*</span>
+          </label>
+          <select id="inquiryType" formControlName="inquiryType" class="form-input cursor-pointer">
+            <option value="" disabled>
+              {{ 'contact.form.selectType' | translate }}
+            </option>
+            @for (type of inquiryTypes; track type) {
+              <option [value]="type">
+                {{ ('contact.inquiryTypes.' + type) | translate }}
+              </option>
+            }
+          </select>
+          @if (contactForm.controls.inquiryType.touched && contactForm.controls.inquiryType.invalid) {
+            <p class="text-red-500 text-sm mt-2">
+              {{ 'contact.validation.inquiryType' | translate }}
+            </p>
+          }
+        </div>
+
+        <div>
+          <label for="message" class="block font-medium text-secondary mb-2">
+            {{ 'contact.form.message' | translate }}
+            <span class="text-red-500">*</span>
+          </label>
+          <textarea id="message" formControlName="message" rows="6"
+            [placeholder]="'contact.form.messagePlaceholder' | translate"
+            class="form-input resize-y min-h-40"></textarea>
+          @if (contactForm.controls.message.touched && contactForm.controls.message.invalid) {
+            <p class="text-red-500 text-sm mt-2">
+              {{ 'contact.validation.message' | translate }}
+            </p>
+          }
+        </div>
+
+        <button type="submit" class="inline-flex items-center justify-center gap-3 w-full md:w-auto bg-primary-600 hover:bg-primary-700 text-white font-medium px-8 py-4 rounded-xl cursor-pointer transition-all duration-500">
+          <i class="fa-solid fa-paper-plane"></i>
+          {{ 'contact.form.send' | translate }}
+        </button>
+
+        <p class="text-sm text-muted">
+          {{ 'contact.form.demo' | translate }}
+        </p>
+      </form>
+    </div>
+  </div>
+</section>

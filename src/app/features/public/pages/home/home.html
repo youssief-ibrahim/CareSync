@@ -62,7 +62,7 @@
       </p>
     </div>
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-      @for (department of departments().slice(0, 4); track department.id) {
+      @for (department of departments().slice(0, 6); track department.id) {
         <a [routerLink]="['/departments', department.id]"
           class="group bg-white rounded-xl overflow-hidden border border-border hover:border-primary-500 hover:shadow-lg hover:-translate-y-2 transition-all duration-700 ease-in-out">
           <div class="h-48 overflow-hidden">
