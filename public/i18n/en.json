@@ -206,6 +206,23 @@
     "count": "Reviews",
     "empty": "No Reviews Yet",
     "emptyDescription": "This doctor has not received any reviews yet."
-  }
+  },
+  "schedule": {
+  "title": "Working Hours",
+  "description": "Explore the doctor's weekly working schedule.",
+  "minutes": "Minutes per visit",
+  "active": "Active",
+  "inactive": "Inactive",
+  "empty": "No working hours available at the moment."
+}
+},
+"days": {
+  "Sunday": "الأحد",
+  "Monday": "الاثنين",
+  "Tuesday": "الثلاثاء",
+  "Wednesday": "الأربعاء",
+  "Thursday": "الخميس",
+  "Friday": "الجمعة",
+  "Saturday": "السبت"
 }
 }
