@@ -1,0 +1,149 @@
+<section class="py-16 lg:py-20 bg-linear-to-br from-primary-50 to-white">
+  <div class="container text-center">
+    <span class="inline-block px-4 py-2 rounded-full bg-primary-100 text-primary-700 font-medium mb-4">
+      {{ 'doctors.badge' | translate }}
+    </span>
+    <h1 class="text-4xl md:text-5xl font-bold text-secondary mb-5">
+      {{ 'doctors.title' | translate }}
+    </h1>
+    <p class="text-muted text-lg max-w-2xl mx-auto">
+      {{ 'doctors.description' | translate }}
+    </p>
+  </div>
+</section>
+
+<section class="py-12 lg:py-20 bg-background">
+  <div class="container">
+    <div class="bg-white border border-border rounded-2xl p-5 md:p-6 mb-10">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-xl font-bold text-secondary">
+          <i class="fa-solid fa-sliders text-primary-600 me-2"></i>
+          {{ 'doctors.filters.title' | translate }}
+        </h2>
+        <button type="button" (click)="resetFilters()"
+          class="text-primary-600 hover:text-primary-800 cursor-pointer transition-colors duration-300">
+          <i class="fa-solid fa-rotate-left me-1"></i>
+          {{ 'doctors.filters.reset' | translate }}
+        </button>
+      </div>
+      <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-5">
+        <div>
+          <label for="search" class="block font-medium text-secondary mb-2">
+            {{ 'doctors.filters.search' | translate }}
+          </label>
+          <div class="relative">
+            <i class="fa-solid fa-magnifying-glass absolute start-4 top-1/2 -translate-y-1/2 text-muted"></i>
+            <input id="search" type="search" [value]="search()"
+              (input)="search.set($any($event.target).value)"
+              [placeholder]="'doctors.filters.searchPlaceholder' | translate"
+              class="w-full h-12 ps-11 pe-4 bg-background border border-border rounded-lg focus:outline-none focus:border-primary-600 focus:ring-1 focus:ring-primary-600">
+          </div>
+        </div>
+        <div>
+          <label for="department" class="block font-medium text-secondary mb-2">
+            {{ 'doctors.filters.department' | translate }}
+          </label>
+          <select id="department" [value]="departmentId() ?? ''"
+            (change)="changeDepartment($any($event.target).value)"
+            class="w-full h-12 px-4 bg-background border border-border rounded-lg focus:outline-none focus:border-primary-600 focus:ring-1 focus:ring-primary-600 cursor-pointer">
+            <option value="">{{ 'doctors.filters.allDepartments' | translate }}</option>
+            @for (department of departments(); track department.id) {
+              <option [value]="department.id">{{ department.name }}</option>
+            }
+          </select>
+        </div>
+        <div>
+          <label for="specialty" class="block font-medium text-secondary mb-2">
+            {{ 'doctors.filters.specialty' | translate }}
+          </label>
+          <select id="specialty" [value]="specialtyId() ?? ''"
+            (change)="changeSpecialty($any($event.target).value)"
+            class="w-full h-12 px-4 bg-background border border-border rounded-lg focus:outline-none focus:border-primary-600 focus:ring-1 focus:ring-primary-600 cursor-pointer">
+            <option value="">{{ 'doctors.filters.allSpecialties' | translate }}</option>
+            @for (specialty of filteredSpecialties(); track specialty.id) {
+              <option [value]="specialty.id">{{ specialty.name }}</option>
+            }
+          </select>
+        </div>
+        <div>
+          <label for="availability" class="block font-medium text-secondary mb-2">
+            {{ 'doctors.filters.availability' | translate }}
+          </label>
+          <select id="availability" [value]="isAvailable() ?? ''"
+            (change)="changeAvailability($any($event.target).value)"
+            class="w-full h-12 px-4 bg-background border border-border rounded-lg focus:outline-none focus:border-primary-600 focus:ring-1 focus:ring-primary-600 cursor-pointer">
+            <option value="">{{ 'doctors.filters.allStatuses' | translate }}</option>
+            <option value="true">{{ 'home.doctors.available' | translate }}</option>
+            <option value="false">{{ 'home.doctors.unavailable' | translate }}</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between gap-4 mb-8">
+      <h2 class="text-2xl font-bold text-secondary">
+        {{ 'doctors.results.title' | translate }}
+      </h2>
+      <span class="text-muted">
+        {{ doctors().length }} {{ 'doctors.results.count' | translate }}
+      </span>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      @for (doctor of doctors(); track doctor.id) {
+        <div class="group flex flex-col bg-white border border-border rounded-2xl overflow-hidden hover:border-slate-400 transition-all duration-500">
+          <div class="relative overflow-hidden">
+            <img [src]="doctor.pictureUrl | imageUrl" [alt]="doctor.fullName" loading="lazy"
+              class="w-full aspect-[4/5] object-cover object-top group-hover:scale-105 transition-transform duration-700 ease-in-out">
+            <span class="absolute top-4 start-4 px-3 py-1.5 rounded-full text-xs font-medium"
+              [class]="doctor.isAvailable ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'">
+              {{ (doctor.isAvailable ? 'home.doctors.available' : 'home.doctors.unavailable') | translate }}
+            </span>
+          </div>
+          <div class="p-5 flex flex-col flex-1">
+            <h3 class="text-xl font-bold text-secondary mb-1">
+              {{ doctor.fullName }}
+            </h3>
+            <p class="text-primary-600 mb-2">
+              {{ doctor.specialtyName }}
+            </p>
+            <p class="text-sm text-muted mb-5">
+              <i class="fa-solid fa-hospital me-1"></i>
+              {{ doctor.departmentName }}
+            </p>
+            <div class="flex flex-wrap justify-between gap-3 text-sm text-muted border-y border-border py-4 mb-5">
+              <span>
+                <i class="fa-solid fa-award text-primary-600 me-1"></i>
+                {{ doctor.yearsOfExperience }} {{ 'home.doctors.experience' | translate }}
+              </span>
+              <span>
+                <i class="fa-solid fa-money-bill text-primary-600 me-1"></i>
+                {{ doctor.consultationFee }} {{ 'home.doctors.currency' | translate }}
+              </span>
+            </div>
+            <a [routerLink]="['/doctors', doctor.id]"
+              class="mt-auto block text-center border border-primary-600 text-primary-600 rounded-lg py-3 hover:bg-primary-600 hover:text-white transition-all duration-500">
+              {{ 'home.doctors.details' | translate }}
+            </a>
+          </div>
+        </div>
+      } @empty {
+        <div class="col-span-full bg-white border border-border rounded-2xl text-center py-16 px-5">
+          <div class="size-24 rounded-full bg-primary-50 text-primary-600 flex items-center justify-center mx-auto mb-6">
+            <i class="fa-solid fa-user-doctor text-4xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-secondary mb-3">
+            {{ 'doctors.empty.title' | translate }}
+          </h3>
+          <p class="text-muted mb-6">
+            {{ 'doctors.empty.description' | translate }}
+          </p>
+          <button type="button" (click)="resetFilters()"
+            class="bg-primary-600 text-white px-6 py-3 rounded-lg hover:bg-primary-700 transition-colors duration-500 cursor-pointer">
+            {{ 'doctors.filters.reset' | translate }}
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+</section>

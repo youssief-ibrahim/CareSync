@@ -166,5 +166,30 @@
   "description": "Meet the specialized doctors providing medical care in this department.",
   "empty": "No doctors available in this department at the moment."
 }
+},
+"doctors": {
+  "badge": "Our Medical Team",
+  "title": "Find Your Doctor",
+  "description": "Find the right doctor for your healthcare needs and explore our team of medical specialists.",
+  "filters": {
+    "title": "Search & Filters",
+    "reset": "Reset Filters",
+    "search": "Search",
+    "searchPlaceholder": "Search by doctor name...",
+    "department": "Department",
+    "allDepartments": "All Departments",
+    "specialty": "Specialty",
+    "allSpecialties": "All Specialties",
+    "availability": "Availability",
+    "allStatuses": "All Statuses"
+  },
+  "results": {
+    "title": "Our Doctors",
+    "count": "Doctors Found"
+  },
+  "empty": {
+    "title": "No Doctors Found",
+    "description": "Try changing your search or filters to find the right doctor."
+  }
 }
 }

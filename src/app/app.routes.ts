@@ -17,6 +17,10 @@ export const routes: Routes = [
      {
       path: 'departments/:id',
       loadComponent: () => import('./features/public/pages/department-details/department-details').then(m => m.DepartmentDetails)
+    },
+    {
+      path: 'doctors',
+      loadComponent: () => import('./features/public/pages/doctors/doctors').then(m => m.Doctors)
     }
     ]
   }
