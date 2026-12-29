@@ -9,7 +9,15 @@ export const routes: Routes = [
       {
         path: '',
         loadComponent: () => import('./features/public/pages/home/home').then(m => m.Home)
-      }
+      },
+      {
+      path: 'departments',
+      loadComponent: () => import('./features/public/pages/departments/departments').then(m => m.Departments)
+     },
+     {
+      path: 'departments/:id',
+      loadComponent: () => import('./features/public/pages/department-details/department-details').then(m => m.DepartmentDetails)
+    }
     ]
   }
 ];

@@ -83,6 +83,21 @@ export class Home {
   { key: 'appointments', icon: 'fa-calendar-check', field: 'appointmentsCount' }
 ] as const;
 
+readonly testimonials = [
+  { id: 1, rating: 4 },
+  { id: 2, rating: 4 },
+  { id: 3, rating: 3 },
+  { id: 4, rating: 5 },
+  { id: 5, rating: 2 },
+  { id: 6, rating: 3 },
+  { id: 7, rating: 4},
+  { id: 8, rating: 4 },
+  { id: 9, rating: 5 },
+  { id: 10, rating: 4 }
+];
+
+readonly stars = [1, 2, 3, 4, 5];
+
 readonly testimonialSwiper = viewChild.required<ElementRef<SwiperContainer>>('testimonialSwiper');
 
 readonly testimonialOptions: SwiperOptions = {

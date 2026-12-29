@@ -62,12 +62,12 @@
       </p>
     </div>
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-      @for (department of departments(); track department.id) {
+      @for (department of departments().slice(0, 4); track department.id) {
         <a [routerLink]="['/departments', department.id]"
           class="group bg-white rounded-xl overflow-hidden border border-border hover:border-primary-500 hover:shadow-lg hover:-translate-y-2 transition-all duration-700 ease-in-out">
           <div class="h-48 overflow-hidden">
             <img [src]="department.pictureUrl | imageUrl" [alt]="department.name"
-              class="w-full h-full object-fill group-hover:scale-110 transition-transform duration-700 ease-in-out" loading="lazy">
+              class="w-full aspect-video object-cover group-hover:scale-110 transition-transform duration-700 ease-in-out" loading="lazy">
           </div>
           <div class="p-3">
             <h3 class="text-xl font-semibold text-secondary mb-3 group-hover:text-primary-600 transition-colors duration-700">
@@ -132,13 +132,13 @@
       <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold my-4">{{ 'home.doctors.title' | translate }}</h2>
       <p class="text-muted text-lg max-w-2xl mx-auto">{{ 'home.doctors.description' | translate }}</p>
     </div>
-     <swiper-container slides-per-view="1" space-between="24" breakpoints='{"640":{"slidesPerView":2},"1024":{"slidesPerView":3},"1280":{"slidesPerView":4}}'>     
+     <swiper-container  dir="ltr" slides-per-view="1" space-between="24" breakpoints='{"640":{"slidesPerView":2},"1024":{"slidesPerView":3},"1280":{"slidesPerView":4}}'>     
        @for (doctor of doctors(); track doctor.id) {
         <swiper-slide class="h-auto">
-          <div class="group h-full bg-white border border-border rounded-2xl overflow-hidden hover:border-slate-400 transition-all duration-500">
+          <div [attr.dir]="languageService.lang() === 'ar' ? 'rtl' : 'ltr'" class="group h-full bg-white border border-border rounded-2xl overflow-hidden hover:border-slate-400 transition-all duration-500">
             <div class="relative overflow-hidden">
               <img [src]="doctor.pictureUrl | imageUrl" [alt]="doctor.fullName" loading="lazy"
-                class="w-full h-80 object-fill  group-hover:scale-105 transition-transform duration-700">
+               class="w-full aspect-[4/5] object-cover object-top group-hover:scale-105 transition-transform duration-700 ease-in-out">
               <span class="absolute top-4 start-4 px-3 py-1.5 rounded-full text-xs font-medium"
                 [class]="doctor.isAvailable ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'">
                 {{ (doctor.isAvailable ? 'home.doctors.available' : 'home.doctors.unavailable') | translate }}
@@ -196,36 +196,39 @@
 <section id="testimonials" class="py-16 lg:py-24 bg-background overflow-hidden">
   <div class="container">
     <div class="text-center mb-12">
-      <span class="text-primary-600 font-semibold text-lg">Testimonials</span>
+      <span class="text-primary-600 font-semibold text-lg">
+        {{ 'home.testimonials.badge' | translate }}
+      </span>
       <h2 class="text-3xl md:text-4xl font-bold text-secondary my-4">
-        What Our Patients Say
+        {{ 'home.testimonials.title' | translate }}
       </h2>
       <p class="text-muted">
-        Discover our patients' experiences with CareSync.
+        {{ 'home.testimonials.description' | translate }}
       </p>
     </div>
     <div class="relative" dir="ltr">
       <swiper-container #testimonialSwiper init="false" dir="ltr" class="py-8">
-        @for (item of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; track item) {
+        @for (item of testimonials; track item.id) {
           <swiper-slide class="w-[280px] md:w-[380px]">
             <div [attr.dir]="languageService.lang() === 'ar' ? 'rtl' : 'ltr'"
               class="bg-white border border-border rounded-3xl p-8 text-center shadow-lg">
               <div class="size-20 rounded-full bg-primary-100 text-primary-600 flex items-center justify-center mx-auto mb-5">
                 <i class="fa-solid fa-user text-3xl"></i>
               </div>
-              <div class="flex justify-center gap-1 text-yellow-400 mb-5">
-                @for (star of [1, 2, 3, 4, 5]; track star) {
-                  <i class="fa-solid fa-star"></i>
+              <div class="flex justify-center gap-1 mb-5">
+                @for (star of stars; track star) {
+                  <i class="fa-solid fa-star"
+                    [class]="star <= item.rating ? 'text-yellow-400' : 'text-slate-300'"></i>
                 }
               </div>
-              <p class="text-muted leading-relaxed mb-6">
-                Excellent healthcare service, professional doctors and a very friendly medical team.
+              <p class="text-muted leading-relaxed mb-6 min-h-20">
+                {{ 'home.testimonials.items.' + item.id + '.comment' | translate }}
               </p>
               <h3 class="text-xl font-bold text-secondary mb-2">
-                Patient {{ item }}
+                {{ 'home.testimonials.items.' + item.id + '.name' | translate }}
               </h3>
               <span class="text-sm text-primary-600">
-                Patient Review
+                {{ 'home.testimonials.label' | translate }}
               </span>
             </div>
           </swiper-slide>

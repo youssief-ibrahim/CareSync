@@ -93,6 +93,72 @@
   "departments": "Medical Departments",
   "patients": "Registered Patients",
   "appointments": "Appointments"
+},
+"testimonials": {
+  "badge": "Testimonials",
+  "title": "What Our Patients Say",
+  "description": "Discover our patients' experiences with CareSync.",
+  "label": "Sample Review",
+  "items": {
+    "1": {
+      "name": "Ahmed Mohamed",
+      "comment": "Excellent healthcare service and a very professional medical team."
+    },
+    "2": {
+      "name": "Sara Ahmed",
+      "comment": "Booking an appointment was easy and the staff were very helpful."
+    },
+    "3": {
+      "name": "Mohamed Ali",
+      "comment": "The doctor listened carefully and explained everything clearly."
+    },
+    "4": {
+      "name": "Mariam Hassan",
+      "comment": "A comfortable environment with excellent medical facilities."
+    },
+    "5": {
+      "name": "Omar Khaled",
+      "comment": "Great experience and friendly staff throughout my visit."
+    },
+    "6": {
+      "name": "Nour Ibrahim",
+      "comment": "Professional doctors and excellent attention to patients."
+    },
+    "7": {
+      "name": "Mahmoud Adel",
+      "comment": "The appointment process was simple and well organized."
+    },
+    "8": {
+      "name": "Aya Mostafa",
+      "comment": "I really appreciated the care and support from the medical team."
+    },
+    "9": {
+      "name": "Youssef Samir",
+      "comment": "Excellent service and a clean, comfortable hospital."
+    },
+    "10": {
+      "name": "Hana Tarek",
+      "comment": "A positive experience with helpful and caring doctors."
+    }
+  }
 }
+ },
+ "departments": {
+  "badge": "Our Medical Services",
+  "title": "Medical Departments",
+  "description": "Explore our specialized medical departments and discover the healthcare services we provide.",
+  "allDepartments": "All Departments",
+  "results": "Departments",
+  "details": "View Details"
+},
+"departmentDetails": {
+  "badge": "Medical Department",
+  "back": "Back to Departments",
+  "specialties": {
+    "badge": "Specialized Care",
+    "title": "Our Medical Specialties",
+    "description": "Discover the specialized medical services available in this department.",
+    "empty": "No specialties available at the moment."
+  }
 }
 }

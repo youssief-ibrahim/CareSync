@@ -1,0 +1,48 @@
+<section class="py-16 lg:py-20 bg-linear-to-br from-primary-50 to-white">
+  <div class="container text-center">
+    <span class="inline-block px-4 py-2 rounded-full bg-primary-100 text-primary-700 text-sm font-medium mb-4">
+      {{ 'departments.badge' | translate }}
+    </span>
+    <h1 class="text-4xl md:text-5xl font-bold text-secondary mb-5">
+      {{ 'departments.title' | translate }}
+    </h1>
+    <p class="text-muted text-lg max-w-2xl mx-auto">
+      {{ 'departments.description' | translate }}
+    </p>
+  </div>
+</section>
+
+<section class="py-12 lg:py-20 bg-background">
+  <div class="container">
+    <div class="flex items-center justify-between mb-8">
+      <h2 class="text-2xl font-bold text-secondary">
+        {{ 'departments.allDepartments' | translate }}
+      </h2>
+      <span class="text-muted">
+        {{ departments().length }} {{ 'departments.results' | translate }}
+      </span>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      @for (department of departments(); track department.id) {
+        <div class="group flex flex-col bg-white rounded-xl overflow-hidden border border-border hover:border-primary-500 hover:shadow-lg hover:-translate-y-2 transition-all duration-700 ease-in-out">
+          <div class="overflow-hidden">
+            <img [src]="department.pictureUrl | imageUrl" [alt]="department.name"
+              class="w-full aspect-video object-cover group-hover:scale-110 transition-transform duration-700 ease-in-out" loading="lazy">
+          </div>
+          <div class="p-5 flex flex-col flex-1">
+            <h3 class="text-xl font-bold text-secondary mb-3 group-hover:text-primary-600 transition-colors duration-700">
+              {{ department.name }}
+            </h3>
+            <p class="text-muted text-sm leading-relaxed mb-6">
+              {{ department.description }}
+            </p>
+            <a [routerLink]="['/departments', department.id]"
+              class="mt-auto flex items-center justify-center gap-2 border border-primary-600 text-primary-600 rounded-lg py-3 hover:bg-primary-600 hover:text-white transition-all duration-500">
+              {{ 'departments.details' | translate }}
+            </a>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
